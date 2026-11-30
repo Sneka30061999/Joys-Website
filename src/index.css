@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ───────── Theme ─────────
+   mist  #e5e7eb  – white-mixed grey
+   gold  #735a37  – golden/bronze accent
+   cream #fcf9f3  – page background
+   Remaining shades are derived from these three. */
+@theme {
+  --color-mist: #e5e7eb;
+  --color-gold: #735a37;
+  --color-gold-dark: #5a4528;
+  --color-gold-light: #a58a5c;
+  --color-gold-soft: #e9dfcb;
+  --color-cream: #fcf9f3;
+  --color-bronze: #2a2015;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream font-sans text-bronze antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight text-gold-dark;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-300 active:scale-[0.97];
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.28em] text-gold;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-cream shadow-lg shadow-gold/25 hover:bg-gold-dark hover:shadow-gold/40;
+  }
+  .btn-outline {
+    @apply btn border border-gold text-gold hover:bg-gold hover:text-cream;
+  }
+  .btn-light {
+    @apply btn bg-cream text-gold-dark hover:bg-gold-soft;
+  }
+  .btn-outline-light {
+    @apply btn border border-cream/60 text-cream hover:bg-cream hover:text-gold-dark;
+  }
+  .card {
+    @apply rounded-2xl border border-mist bg-white/70 shadow-sm backdrop-blur-sm transition duration-500;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-xl hover:shadow-gold/10;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #5a4528 0%, #a58a5c 45%, #735a37 70%, #c9b186 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .field {
+    @apply w-full rounded-xl border border-mist bg-white px-4 py-3 text-sm text-bronze placeholder:text-bronze/40 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+}
+
+/* ───────── 3D marble slab (hero) ───────── */
+.slab-stage {
+  perspective: 1400px;
+}
+.slab {
+  --w: 230px;
+  --h: 320px;
+  --d: 26px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  animation: slab-spin 16s ease-in-out infinite alternate;
+}
+@media (min-width: 640px) {
+  .slab { --w: 290px; --h: 400px; --d: 30px; }
+}
+@media (min-width: 1024px) {
+  .slab { --w: 340px; --h: 470px; --d: 34px; }
+}
+.slab > * {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.slab-front, .slab-back {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.slab-front { transform: translateZ(calc(var(--d) / 2)); }
+.slab-back  { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.slab-right, .slab-left {
+  width: var(--d);
+  height: 100%;
+  top: 0;
+  left: calc(50% - var(--d) / 2);
+  background: linear-gradient(180deg, #c9b186, #735a37 55%, #5a4528);
+}
+.slab-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.slab-left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.slab-top, .slab-bottom {
+  width: 100%;
+  height: var(--d);
+  left: 0;
+  top: calc(50% - var(--d) / 2);
+  background: linear-gradient(90deg, #a58a5c, #e9dfcb, #a58a5c);
+}
+.slab-top    { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.slab-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.slab-shine {
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: shine 6s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes slab-spin {
+  0%   { transform: rotateX(6deg) rotateY(-32deg); }
+  100% { transform: rotateX(-4deg) rotateY(30deg); }
+}
+@keyframes shine {
+  0%, 100% { background-position: 130% 0; }
+  50%      { background-position: -30% 0; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.float-y { animation: float-y 7s ease-in-out infinite; }
+.draw-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: draw 3.2s ease-out 0.4s forwards;
+}
+
+/* Calm everything for users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .slab, .slab-shine, .float-y { animation: none; }
+  .slab { transform: rotateX(4deg) rotateY(-22deg); }
+  .draw-line { animation: none; stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+}
+
+/* ───────── 3D FAQ stone ring ───────── */
+.ring {
+  --w: 200px;
+  --h: 180px;
+  --r: calc(var(--w) / 2 / tan(180deg / var(--n)));
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 640px) {
+  .ring { --w: 250px; --h: 210px; }
+}
+@media (min-width: 1024px) {
+  .ring { --w: 290px; --h: 230px; }
+}
+.ring-card {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
+  backface-visibility: hidden;
+  transition: opacity 0.6s, background-color 0.4s, border-color 0.4s;
+  cursor: pointer;
+}
+@keyframes rise-3d {
+  from { opacity: 0; transform: translateY(24px) rotateX(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+.rise-3d {
+  animation: rise-3d 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring, .ring-card { transition: none; }
+  .rise-3d { animation: none; }
+}
+
+/* 3D helpers for the collections ring */
+@utility preserve-3d { transform-style: preserve-3d; }
+@utility bf-hidden { backface-visibility: hidden; }
+
+/* ───────── Marquee strip ───────── */
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation: mq-slide var(--dur, 38s) linear infinite;
+}
+.mq:hover .mq-track { animation-play-state: paused; }
+@keyframes mq-slide {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq { overflow-x: auto; }
+  .mq-track { animation: none; }
+}
+
+@keyframes about-float-a { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(1.2deg); } }
+@keyframes about-float-b { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(14px) rotate(-1.2deg); } }
