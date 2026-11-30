@@ -38,7 +38,7 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Joys-website">
       <EnquiryProvider>
         <RouteEffects />
         <Navbar />
