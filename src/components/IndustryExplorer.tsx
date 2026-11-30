@@ -22,7 +22,7 @@ const stoneGradient = (colour: string) => {
   const { base, vein } = PALETTE[colour] ?? PALETTE.Beige
   return `linear-gradient(135deg, ${base}, ${vein} 55%, ${base})`
 }
-const videoFor = (id: string) => BUNDLED[id] ?? `/videos/industries/${id}.mp4`
+const videoFor = (id: string) => BUNDLED[id] ?? `${import.meta.env.BASE_URL}videos/industries/${id}.mp4`
 
 type Insets = { t: number; r: number; b: number; l: number }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))

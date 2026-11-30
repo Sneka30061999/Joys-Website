@@ -38,7 +38,7 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter basename="/Joys-website">
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <EnquiryProvider>
         <RouteEffects />
         <Navbar />

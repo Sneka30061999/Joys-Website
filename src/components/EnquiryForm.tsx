@@ -184,7 +184,7 @@ export default function EnquiryForm({ mode, product, category }: Props) {
         <input type="checkbox" name="consent" value="yes" className="mt-0.5 h-4 w-4 shrink-0 accent-gold" />
         <span>
           I agree to Joys Marbles &amp; Granites contacting me about this enquiry and storing my details to respond, as described in the{' '}
-          <a href="/privacy-policy" target="_blank" rel="noreferrer" className="text-gold underline">
+          <a href={`${import.meta.env.BASE_URL}privacy-policy`} target="_blank" rel="noreferrer" className="text-gold underline">
             Privacy Policy
           </a>
           .
