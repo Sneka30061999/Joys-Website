@@ -85,7 +85,7 @@ export default function EnquiryForm({ mode, product, category }: Props) {
   const cls = (k: string) => `field ${errors[k] ? 'border-red-600 focus:border-red-600 focus:ring-red-200' : ''}`
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 

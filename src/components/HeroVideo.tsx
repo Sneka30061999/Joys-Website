@@ -50,7 +50,7 @@ export default function HeroVideo() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bronze to-transparent" />
       </div>
 
-      <div className="container-x grid items-center gap-6 pb-12 lg:min-h-screen lg:grid-cols-2 lg:gap-10 lg:pb-0 lg:pt-24">
+      <div className="container-x grid items-center gap-6 pb-12 lg:min-h-screen lg:grid-cols-2 lg:items-start lg:gap-10 lg:pb-16 lg:pt-[7.25rem]">
         <div className="text-center lg:text-left">
           <p className="eyebrow !text-gold-light" data-aos="fade-down">Natural Stone · Since 1998</p>
           <h1 className="mt-5 text-[2.6rem] leading-[1.02] !text-cream sm:text-6xl lg:text-7xl xl:text-[5.2rem]" data-aos="fade-up">

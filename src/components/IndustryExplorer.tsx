@@ -25,6 +25,8 @@ const stoneGradient = (colour: string) => {
 const videoFor = (id: string) => BUNDLED[id] ?? `/videos/industries/${id}.mp4`
 
 type Insets = { t: number; r: number; b: number; l: number }
+/** How long each industry's video plays during the auto-tour (after the slide + reveal animation). */
+const TOUR_DWELL_MS = 6500
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
 
@@ -37,6 +39,12 @@ export default function IndustryExplorer() {
   const stageRef = useRef<HTMLDivElement>(null)
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([])
   const busy = useRef(false)
+  const openRef = useRef(false) // mirrors `open` so the auto-tour can read it between awaits
+  const touched = useRef(false) // the visitor clicked something – stop auto-playing
+  const stop = useRef(false)
+  const touring = useRef(false)
+  const inView = useRef(false)
+  const scrolled = useRef(false) // the visitor has scrolled – the tour waits for that, so it starts when they MOVE to the section
 
   const [go, setGo] = useState<number | null>(null) // row whose swatch is sliding
   const [run, setRun] = useState(0) // slide distance (px)
@@ -67,17 +75,76 @@ export default function IndustryExplorer() {
     await frame()
     setAnim(true)
     setOpen(true)
+    openRef.current = true
     busy.current = false
   }
 
   async function close() {
-    if (!open) return
+    if (!openRef.current) return
+    openRef.current = false
     setOpen(false)
     await sleep(800)
     setActive(null)
     setGo(null)
     setVideoOn(false)
   }
+
+  /** Waits `ms`, returning early (true) if the tour was stopped. */
+  async function pause(ms: number) {
+    for (let t = 0; t < ms && !stop.current; t += 100) await sleep(100)
+    return stop.current
+  }
+
+  /** Auto-tour: when the section scrolls into view, open each industry in turn, play its video, then move on. */
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    async function tour() {
+      if (touring.current) return
+      touring.current = true
+      stop.current = false
+      for (let i = 0; i < INDUSTRIES.length; i++) {
+        if (stop.current) break
+        while (busy.current) await sleep(100)
+        await openAt(i)
+        if (await pause(TOUR_DWELL_MS)) break
+        await close()
+        if (await pause(500)) break
+      }
+      while (busy.current) await sleep(100)
+      if (!touched.current) await close() // left mid-tour: leave the card tidy
+      touring.current = false
+    }
+    const tryStart = () => {
+      if (inView.current && scrolled.current && !touched.current && !touring.current) void tour()
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inView.current = e.isIntersecting
+        if (e.isIntersecting) tryStart()
+        else if (touring.current) {
+          // scrolled away mid-tour: stop, tidy up, and replay next time the section is reached
+          stop.current = true
+          void close()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(stage)
+    scrolled.current = window.scrollY > 0 // e.g. the browser restored a scrolled position on reload
+    const onScroll = () => {
+      scrolled.current = true
+      tryStart()
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      stop.current = true
+      io.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+    // openAt / close only use refs and state setters, so the first-render versions are safe to keep
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -95,6 +162,10 @@ export default function IndustryExplorer() {
   return (
     <div
       ref={stageRef}
+      onPointerDown={() => {
+        touched.current = true // any click/tap hands control to the visitor
+        stop.current = true
+      }}
       className="relative mx-auto h-[640px] w-full max-w-md select-none overflow-hidden rounded-3xl bg-[#2f2d2b] shadow-2xl shadow-bronze/40 sm:h-[660px] sm:max-w-xl lg:max-w-2xl"
       style={{
         backgroundImage:

@@ -7,13 +7,13 @@ export const SITE = {
   name: 'Joys Marbles & Granites',
   tagline: 'Elevating Iconic Architecture With Premium Stone.',
   established: 1998,
-  phoneDisplay: '+91 00000 00000',
-  phoneHref: '+910000000000',
-  whatsapp: '910000000000', // country code + number, no "+" or spaces
+  phoneDisplay: '+91 94440 16276',
+  phoneHref: '+919444016276',
+  whatsapp: '919444016276', // country code + number, no "+" or spaces
   email: 'info@joysmarbles.com',
-  address: 'Chennai, Tamil Nadu, India',
+  address: '92, Poonamallee High Rd, Manavalanagar, Tamil Nadu 602002',
   hours: 'Mon – Sat · 9:30 AM – 6:30 PM',
-  mapEmbed: 'https://www.google.com/maps?q=Chennai,+Tamil+Nadu&output=embed',
+  mapEmbed: 'https://www.google.com/maps?q=92,+Poonamallee+High+Rd,+Manavalanagar,+Tamil+Nadu+602002&output=embed',
   social: {
     instagram: '#',
     facebook: '#',

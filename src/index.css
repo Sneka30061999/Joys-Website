@@ -27,6 +27,11 @@
     @apply bg-cream font-sans text-bronze antialiased;
     overflow-x: hidden;
   }
+  /* Clip (not scroll) anything that sticks out sideways – e.g. AOS slide-ins – so mobile
+     browsers never widen the layout and push the fixed navbar's menu button off-screen. */
+  #root {
+    overflow-x: clip;
+  }
   h1, h2, h3, h4 {
     @apply font-display font-semibold tracking-tight text-gold-dark;
   }
@@ -236,3 +241,15 @@
 
 @keyframes about-float-a { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(1.2deg); } }
 @keyframes about-float-b { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(14px) rotate(-1.2deg); } }
+
+/* Every clickable control shows the pointing-hand cursor (Tailwind v4 resets buttons to the default arrow). */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+}

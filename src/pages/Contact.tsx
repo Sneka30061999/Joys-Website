@@ -19,10 +19,10 @@ interface TileProps {
 
 /** One bento tile: icon on top, label + value at the bottom. Renders as a link when `href` is given. */
 function Tile({ icon: Icon, label, href, external, className, iconClass, labelClass, children, delay = 0 }: TileProps) {
-  const base = `flex min-h-[170px] flex-col justify-between rounded-[22px] p-6 transition duration-300 lg:min-h-0 ${className}`
+  const base = `flex min-h-[170px] min-w-0 flex-col justify-between rounded-[22px] p-6 transition duration-300 lg:min-h-0 ${className}`
   const inner = (
     <>
-      <span className={`grid h-11 w-11 place-items-center rounded-full ${iconClass}`}>
+      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${iconClass}`}>
         <Icon size={20} />
       </span>
       <span className="block min-w-0">
@@ -65,11 +65,11 @@ export default function Contact() {
           <p className="max-w-sm leading-relaxed text-bronze/70 sm:text-base">Call, chat, write or visit. Or tell us about your project with the form and we will get back to you.</p>
         </header>
 
-        <div className="grid items-start gap-4 lg:grid-cols-[1.05fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[1.05fr_1fr]">
           {/* tiles */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-rows-[200px_190px_190px_300px]">
-            <Tile icon={Phone} label="Call us" href={`tel:${SITE.phoneHref}`} className="bg-[#5a4630] text-[#fbf4e6] sm:col-span-2" iconClass="bg-[#d2b386] text-[#1f1812]" labelClass="text-[#e3cfa8]">
-              <span className="block font-display text-4xl font-medium leading-none sm:text-5xl lg:text-[46px]">{SITE.phoneDisplay}</span>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-rows-[200px_190px_190px_300px]">
+            <Tile icon={MapPin} label="Visit us" className="bg-[#eadfc9] text-[#3b2c1b] sm:col-span-2" iconClass="bg-[#5a4630] text-[#fbf4e6]" labelClass="text-gold">
+              <span className="block font-display text-2xl font-semibold leading-snug sm:text-[28px] lg:text-[30px]">{SITE.address}</span>
             </Tile>
 
             <Tile icon={MessageCircle} label="WhatsApp" href={waLink()} external className="bg-[#d2b386] text-[#1f1812]" iconClass="bg-[#1f1812] text-[#d2b386]" labelClass="text-[#1f1812]/80" delay={60}>
@@ -92,8 +92,8 @@ export default function Contact() {
               </span>
             </Tile>
 
-            <Tile icon={MapPin} label="Visit us" className="bg-[#eadfc9] text-[#3b2c1b]" iconClass="bg-[#5a4630] text-[#fbf4e6]" labelClass="text-gold" delay={120}>
-              <span className={VAL}>{SITE.address}</span>
+            <Tile icon={Phone} label="Call us" delay={120} href={`tel:${SITE.phoneHref}`} className="bg-[#5a4630] text-[#fbf4e6]" iconClass="bg-[#d2b386] text-[#1f1812]" labelClass="text-[#e3cfa8]">
+              <span className="block whitespace-nowrap font-display text-[1.9rem] font-medium leading-none sm:text-[26px] lg:text-[28px] xl:text-[32px]">{SITE.phoneDisplay}</span>
             </Tile>
 
             {/* map */}

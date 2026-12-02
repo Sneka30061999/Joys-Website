@@ -14,7 +14,7 @@ const POINTS = [
 export default function AboutFanned() {
   return (
     <section className="section-y">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
         {/* stone stack */}
         <div
           className="group relative mx-auto h-[380px] w-full max-w-sm rounded-3xl outline-none sm:h-[480px] sm:max-w-md lg:h-[520px]"

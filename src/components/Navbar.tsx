@@ -38,7 +38,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container-x flex items-center justify-between gap-4">
-        <Link to="/" aria-label="Joys Marbles & Granites – home">
+        <Link to="/" aria-label="Joys Marbles & Granites – home" className="shrink-0">
           <Logo light={light} />
         </Link>
 
@@ -49,8 +49,8 @@ export default function Navbar() {
               to={l.to}
               end={l.to === '/'}
               className={({ isActive }) =>
-                `relative whitespace-nowrap rounded-full px-3 py-2 text-sm 2xl:px-4 font-medium tracking-wide transition ${
-                  isActive ? `${light ? 'text-cream after:bg-gold-light' : 'text-gold-dark after:bg-gold'} after:absolute after:inset-x-3 2xl:after:inset-x-4 after:bottom-1 after:h-px` : light ? 'text-cream/80 hover:text-cream' : 'text-bronze/75 hover:text-gold'
+                `relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium tracking-wide transition ${
+                  isActive ? `${light ? 'text-cream after:bg-gold-light' : 'text-gold-dark after:bg-gold'} after:absolute after:inset-x-3 after:bottom-1 after:h-px` : light ? 'text-cream/80 hover:text-cream' : 'text-bronze/75 hover:text-gold'
                 }`
               }
             >
@@ -60,7 +60,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <button onClick={() => openEnquiry()} className="btn-gold px-5 py-2.5 text-xs">
+          <button onClick={() => openEnquiry()} className="btn-gold whitespace-nowrap px-5 py-2.5 text-xs">
             REQUEST A QUOTE
           </button>
         </div>
@@ -77,10 +77,9 @@ export default function Navbar() {
 
       {/* Mobile / tablet drawer */}
       <div
-        className={`fixed inset-x-0 top-[var(--nav-h,64px)] h-[calc(100dvh-var(--nav-h,64px))] overflow-y-auto bg-cream transition-all duration-300 xl:hidden ${
+        className={`fixed inset-x-0 top-[var(--nav-h,64px)] h-[calc(100dvh-var(--nav-h,64px))] overflow-y-auto bg-cream transition-all duration-300 [--nav-h:60px] sm:[--nav-h:68px] xl:hidden ${
           menu ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
-        style={{ ['--nav-h' as string]: '64px' }}
       >
         <nav className="container-x flex flex-col py-6" aria-label="Mobile">
           {NAV_LINKS.map((l) => (

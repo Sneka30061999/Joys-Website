@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import Logo from './Logo'
+import logoFull from '../assets/brand/logo-full.png'
 import { NAV_LINKS, SITE } from '../config'
 import { CATEGORIES } from '../data/products'
 import { waLink } from '../lib/utils'
@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="bg-bronze text-cream/80">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo light />
+          <img src={logoFull} alt="Joys Marbles & Granites – Luxury Marble & Granite" width={900} height={562} className="h-auto w-44 sm:w-52" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
             Natural stone trading and supply since {SITE.established}. Marbles, granites, Kota stones, quartz and Kadapa stones, sourced across India for residential, commercial and large-scale projects.
           </p>
