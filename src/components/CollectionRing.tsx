@@ -103,7 +103,6 @@ function Ring() {
       </div>
       {/* floor shadow */}
       <div aria-hidden className="mx-auto -mt-4 h-8 w-2/3 max-w-xl rounded-full bg-bronze/25 blur-2xl" />
-      <p className="mt-6 text-center text-xs uppercase tracking-[0.25em] text-gold/80">Hover a stone to pause · Tap to explore</p>
     </div>
   )
 }
