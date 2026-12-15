@@ -1,4 +1,6 @@
 import { SITE } from '../config'
+import { createEnquiry } from '../admin/store'
+import { toAttachment } from '../admin/lib'
 
 /** Build a wa.me link with an optional pre-filled message. */
 export function waLink(message?: string) {
@@ -10,30 +12,14 @@ export function productWaMessage(productName: string) {
   return `Hello Joys Marbles & Granites, I'm interested in "${productName}". Please share pricing and availability details.`
 }
 
-export interface EnquiryRecord {
-  id: string
-  createdAt: string
-  source: string
-  [key: string]: string
-}
-
-const KEY = 'jmg_enquiries'
-
 /**
- * Demo persistence: stores the enquiry in localStorage and returns a unique ID.
- * Replace the body with a POST to your backend / admin API (see README).
+ * Saves the enquiry to the admin data store (see src/admin/store.ts) and returns its unique ID.
+ * Demo persistence is localStorage – swap createEnquiry() for a POST to your backend to go live.
  */
-export async function submitEnquiry(data: Record<string, string>, source: string): Promise<string> {
-  const id = `ENQ-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`
-  const record: EnquiryRecord = { ...data, id, source, createdAt: new Date().toISOString() }
-  try {
-    const all: EnquiryRecord[] = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    all.push(record)
-    localStorage.setItem(KEY, JSON.stringify(all))
-  } catch {
-    /* storage unavailable – ignore in demo mode */
-  }
-  await new Promise((r) => setTimeout(r, 600))
+export async function submitEnquiry(data: Record<string, string>, source: string, file?: File): Promise<string> {
+  const attachment = file ? await toAttachment(file) : undefined
+  const id = createEnquiry(data, source, attachment)
+  await new Promise((r) => setTimeout(r, 400))
   return id
 }
 

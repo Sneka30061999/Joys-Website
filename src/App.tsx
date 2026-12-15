@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -19,6 +19,7 @@ const Contact = lazy(() => import('./pages/Contact'))
 const Faqs = lazy(() => import('./pages/Faqs'))
 const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 /** Scroll to top on navigation and re-scan the page for AOS elements. */
 function RouteEffects() {
@@ -31,21 +32,38 @@ function RouteEffects() {
   return null
 }
 
-export default function App() {
+/**
+ * First visit of a browser session lands on the admin dashboard (it asks to sign in if needed).
+ * Afterwards "Home" shows the public homepage as normal.
+ */
+let pendingEntryRedirect = (() => {
+  try {
+    const first = !sessionStorage.getItem('jmg_entered')
+    sessionStorage.setItem('jmg_entered', '1')
+    return first
+  } catch {
+    return false
+  }
+})()
+function EntryRedirect() {
+  const first = pendingEntryRedirect
+  // consume after commit, so StrictMode's double render still sees the same answer
   useEffect(() => {
-    // Reduced-motion users get content without animation via CSS (see index.css)
-    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 })
+    pendingEntryRedirect = false
   }, [])
+  return first ? <Navigate to="/admin" replace /> : <Home />
+}
 
+/** The public marketing site: navbar, footer, enquiry modal and WhatsApp button around the routes. */
+function PublicSite() {
   return (
-    <BrowserRouter basename="/Joys-website">
-      <EnquiryProvider>
-        <RouteEffects />
-        <Navbar />
-        <main>
-          <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+    <EnquiryProvider>
+      <RouteEffects />
+      <Navbar />
+      <main>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<EntryRedirect />} />
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<ProductDetail />} />
@@ -58,11 +76,33 @@ export default function App() {
             <Route path="/terms-and-conditions" element={<Legal kind="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-        <WhatsAppFab />
-      </EnquiryProvider>
+        </Suspense>
+      </main>
+      <Footer />
+      <WhatsAppFab />
+    </EnquiryProvider>
+  )
+}
+
+export default function App() {
+  useEffect(() => {
+    // Reduced-motion users get content without animation via CSS (see index.css)
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 })
+  }, [])
+
+  return (
+    <BrowserRouter basename="/Joys-website">
+      <Routes>
+        <Route
+          path="/admin/*"
+          element={
+            <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<PublicSite />} />
+      </Routes>
     </BrowserRouter>
   )
 }

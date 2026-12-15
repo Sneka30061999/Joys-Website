@@ -63,8 +63,8 @@ export default function EnquiryForm({ mode, product, category }: Props) {
     data.category = categoryById(data.category as CategoryId).name
     delete data.website
     delete data.file
-    if (file instanceof File && file.size > 0) data.fileName = file.name
-    const id = await submitEnquiry(data, mode === 'product' ? 'Product / Request Pricing' : 'Contact page')
+    const upload = file instanceof File && file.size > 0 ? file : undefined
+    const id = await submitEnquiry(data, mode === 'product' ? 'Product / Request Pricing' : 'Contact page', upload)
     setRef(id)
     setStatus('done')
   }
