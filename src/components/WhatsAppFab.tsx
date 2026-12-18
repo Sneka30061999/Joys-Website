@@ -3,8 +3,9 @@ import { productBySlug } from '../data/products'
 import { productWaMessage, waLink } from '../lib/utils'
 
 /**
- * Floating WhatsApp button on every page and screen size: gold outline circle
- * with a soft dark backing. On a product page the message is pre-filled with the stone's name.
+ * Floating WhatsApp button on every public page and screen size: brown disc with a gold ring,
+ * a gentle bounce, a pulsing halo and a green "online" dot. Respects reduced-motion (see index.css).
+ * On a product page the message is pre-filled with the stone's name.
  */
 export default function WhatsAppFab() {
   const { pathname } = useLocation()
@@ -17,21 +18,16 @@ export default function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-[#D2B386] bg-[#120D09]/55 text-[#D2B386] backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-[#D2B386] hover:text-[#120D09] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#D2B386] sm:bottom-6 sm:right-6 sm:h-[60px] sm:w-[60px]"
+      className="group fixed bottom-4 right-4 z-40 rounded-full focus-visible:outline-[3px] focus-visible:outline-offset-[4px] focus-visible:outline-[#c9a45c] sm:bottom-6 sm:right-6"
     >
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="8.5" cy="11.5" r="1.1" fill="currentColor" />
-        <circle cx="12" cy="11.5" r="1.1" fill="currentColor" />
-        <circle cx="15.5" cy="11.5" r="1.1" fill="currentColor" />
-      </svg>
+      <span className="wa-bounce relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#c9a45c] bg-[#6b4f2a] text-[#f3e6c8] shadow-lg shadow-black/30 transition-colors duration-200 group-hover:bg-[#7d5c31] sm:h-[60px] sm:w-[60px]">
+        <span className="wa-ring pointer-events-none absolute -inset-0.5 rounded-full border-2 border-[#c9a45c]" aria-hidden="true" />
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="relative">
+          <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+          <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+        </svg>
+        <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#1b1612] bg-[#25d366]" aria-hidden="true" />
+      </span>
     </a>
   )
 }

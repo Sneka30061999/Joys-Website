@@ -168,6 +168,19 @@
   animation: draw 3.2s ease-out 0.4s forwards;
 }
 
+/* WhatsApp button: bounce + pulsing halo (paused while hovered) */
+@keyframes wa-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes wa-ring {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.wa-bounce { animation: wa-bounce 1.8s ease-in-out infinite; }
+.wa-ring { animation: wa-ring 1.8s ease-out infinite; }
+.group:hover .wa-bounce, .group:focus-visible .wa-bounce { animation-play-state: paused; }
+
 /* Calm everything for users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   [data-aos] {
@@ -175,7 +188,7 @@
     transform: none !important;
     transition: none !important;
   }
-  .slab, .slab-shine, .float-y { animation: none; }
+  .slab, .slab-shine, .float-y, .wa-bounce, .wa-ring { animation: none; }
   .slab { transform: rotateX(4deg) rotateY(-22deg); }
   .draw-line { animation: none; stroke-dashoffset: 0; }
   html { scroll-behavior: auto; }

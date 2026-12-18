@@ -31,7 +31,7 @@ export default function TrustTree() {
               src={c.logo}
               alt={c.name}
               loading="lazy"
-              className="max-h-full max-w-full object-contain mix-blend-multiply grayscale transition duration-500 group-hover:grayscale-0"
+              className="max-h-full max-w-full object-contain mix-blend-multiply grayscale-0 transition duration-500 lg:grayscale lg:group-hover:grayscale-0"
             />
           </li>
         ))}

@@ -36,11 +36,23 @@ function RouteEffects() {
  * First visit of a browser session lands on the admin dashboard (it asks to sign in if needed).
  * Afterwards "Home" shows the public homepage as normal.
  */
+/**
+ * Router base path, taken from Vite's `base` (/Joys-Website/) but keeping whatever letter-case the
+ * visitor's URL uses, so links and refreshes never flip between /Joys-Website and /Joys-website.
+ */
+const ROUTER_BASE = (() => {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '')
+  const path = window.location.pathname
+  return base && path.toLowerCase().startsWith(base.toLowerCase()) ? path.slice(0, base.length) : base
+})()
+
 let pendingEntryRedirect = (() => {
   try {
     const first = !sessionStorage.getItem('jmg_entered')
     sessionStorage.setItem('jmg_entered', '1')
-    return first
+    // only when the session starts on the homepage itself (not when it starts on, say, /products)
+    const atHome = window.location.pathname.replace(/\/+$/, '').toLowerCase() === ROUTER_BASE.toLowerCase()
+    return first && atHome
   } catch {
     return false
   }
@@ -91,7 +103,7 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter basename="/Joys-website">
+    <BrowserRouter basename={`${ROUTER_BASE}/`}>
       <Routes>
         <Route
           path="/admin/*"

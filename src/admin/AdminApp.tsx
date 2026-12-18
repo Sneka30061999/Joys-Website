@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, Link } from 'react-router-dom'
-import { BarChart3, Boxes, Building2, ExternalLink, Gem, LayoutDashboard, LogOut, Menu, Inbox, Settings as Cog, ShieldCheck, UserCircle, Users, X } from 'lucide-react'
+import { BarChart3, Boxes, Building2, ExternalLink, LayoutDashboard, LogOut, Menu, Inbox, Settings as Cog, ShieldCheck, UserCircle, Users, X } from 'lucide-react'
+import Logo from '../components/Logo'
 import { AuthProvider, useAuth } from './auth'
 import { useDB } from './store'
 import { ToastProvider } from './ui'
@@ -48,7 +49,7 @@ function Shell() {
   const items = NAV.filter((n) => !n.perm || can(n.perm))
 
   const nav = (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Admin">
+    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4 [scrollbar-color:#735a37_transparent] [scrollbar-width:thin]" aria-label="Admin">
       {items.map((n) => (
         <NavLink
           key={n.to}
@@ -65,9 +66,8 @@ function Shell() {
   )
 
   const brand = (
-    <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
-      <Gem size={20} className="text-gold-light" />
-      <div className="leading-tight"><p className="font-display text-xl font-semibold text-cream">Joys Marbles</p><p className="text-[10px] uppercase tracking-[0.25em] text-cream/50">Admin Panel</p></div>
+    <div className="flex h-20 flex-col justify-center gap-1 border-b border-white/10 px-5">
+      <Link to="/" aria-label="Joys Marbles & Granites – view website"><Logo light /></Link>
     </div>
   )
 
@@ -90,7 +90,7 @@ function Shell() {
       {/* mobile / tablet top bar */}
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-mist bg-white/95 px-4 backdrop-blur lg:hidden">
         <button onClick={() => setOpen(true)} aria-label="Open menu" className="grid h-10 w-10 place-items-center rounded-xl border border-mist text-gold-dark"><Menu size={20} /></button>
-        <p className="flex-1 truncate font-display text-xl font-semibold text-gold-dark">Joys Admin</p>
+        <Link to="/admin" className="flex min-w-0 flex-1 items-center gap-2" aria-label="Dashboard"><Logo className="scale-[0.8] origin-left" /><span className="rounded-full bg-gold-soft px-2 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-gold-dark">Admin</span></Link>
         <Link to="/admin/enquiries?status=New" className="relative grid h-10 w-10 place-items-center rounded-xl border border-mist text-gold-dark" aria-label={`${newCount} new enquiries`}>
           <Inbox size={18} />
           {newCount > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-cream">{newCount}</span>}
