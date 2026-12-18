@@ -25,8 +25,8 @@ const stoneGradient = (colour: string) => {
 const videoFor = (id: string) => BUNDLED[id] ?? `/videos/industries/${id}.mp4`
 
 type Insets = { t: number; r: number; b: number; l: number }
-/** How long each industry's video plays during the auto-tour (after the slide + reveal animation). */
-const TOUR_DWELL_MS = 6500
+/** The auto-tour moves on when a clip ends. If a clip can't play (blocked, missing, stalled) it moves on after this long. */
+const TOUR_STALL_MS = 6500
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
 
@@ -44,6 +44,7 @@ export default function IndustryExplorer() {
   const stop = useRef(false)
   const touring = useRef(false)
   const inView = useRef(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const scrolled = useRef(false) // the visitor has scrolled – the tour waits for that, so it starts when they MOVE to the section
 
   const [go, setGo] = useState<number | null>(null) // row whose swatch is sliding
@@ -53,6 +54,7 @@ export default function IndustryExplorer() {
   const [anim, setAnim] = useState(true)
   const [insets, setInsets] = useState<Insets>({ t: 0, r: 0, b: 0, l: 0 })
   const [videoOn, setVideoOn] = useState(false)
+  const [auto, setAuto] = useState(false) // auto-tour running: clips play once instead of looping
 
   async function openAt(i: number) {
     if (busy.current) return
@@ -95,6 +97,27 @@ export default function IndustryExplorer() {
     return stop.current
   }
 
+  /** Plays the open clip from the start and resolves when it finishes; true if the tour was stopped. */
+  async function playThrough() {
+    const first = videoRef.current
+    if (first) {
+      first.currentTime = 0 // it began loading during the slide, so rewind now that it's visible
+      first.play().catch(() => {}) // autoplay refused (e.g. low-power mode) → the stall timer moves us on
+    }
+    let last = -1
+    let stalled = 0
+    while (!stop.current) {
+      await sleep(200)
+      const v = videoRef.current
+      if (v?.ended) break
+      const t = v?.currentTime ?? 0
+      stalled = t === last ? stalled + 200 : 0
+      last = t
+      if (stalled >= TOUR_STALL_MS) break
+    }
+    return stop.current
+  }
+
   /** Auto-tour: when the section scrolls into view, open each industry in turn, play its video, then move on. */
   useEffect(() => {
     const stage = stageRef.current
@@ -103,17 +126,19 @@ export default function IndustryExplorer() {
       if (touring.current) return
       touring.current = true
       stop.current = false
+      setAuto(true)
       for (let i = 0; i < INDUSTRIES.length; i++) {
         if (stop.current) break
         while (busy.current) await sleep(100)
         await openAt(i)
-        if (await pause(TOUR_DWELL_MS)) break
+        if (await playThrough()) break
         await close()
         if (await pause(500)) break
       }
       while (busy.current) await sleep(100)
       if (!touched.current) await close() // left mid-tour: leave the card tidy
       touring.current = false
+      setAuto(false)
     }
     const tryStart = () => {
       if (inView.current && scrolled.current && !touched.current && !touring.current) void tour()
@@ -162,9 +187,10 @@ export default function IndustryExplorer() {
   return (
     <div
       ref={stageRef}
-      onPointerDown={() => {
-        touched.current = true // any click/tap hands control to the visitor
+      onClickCapture={() => {
+        touched.current = true // a click/tap hands control to the visitor (scroll swipes don't count)
         stop.current = true
+        setAuto(false)
       }}
       className="relative mx-auto h-[640px] w-full max-w-md select-none overflow-hidden rounded-3xl bg-[#2f2d2b] shadow-2xl shadow-bronze/40 sm:h-[660px] sm:max-w-xl lg:max-w-2xl"
       style={{
@@ -229,8 +255,9 @@ export default function IndustryExplorer() {
               key={INDUSTRIES[vid].id}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoOn ? 'opacity-100' : 'opacity-0'}`}
               src={videoFor(INDUSTRIES[vid].id)}
+              ref={videoRef}
               muted
-              loop
+              loop={!auto}
               playsInline
               autoPlay
               preload="auto"
